@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "name": "Follow-up e-mails",
+      "minutes": 8,
+      "perWeek": 40,
+      "automatablePct": 90
+    },
+    {
+      "name": "Weekly reports",
+      "minutes": 45,
+      "perWeek": 5,
+      "automatablePct": 75
+    },
+    {
+      "name": "CRM data entry",
+      "minutes": 6,
+      "perWeek": 60,
+      "automatablePct": 60
+    },
+    {
+      "name": "Quote assembly",
+      "minutes": 25,
+      "perWeek": 12,
+      "automatablePct": 45
+    }
+  ]
+}
