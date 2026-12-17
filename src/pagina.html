@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARA 1203 · Sales Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(1000px 600px at 20% 0%,#3a2163,#100a1e 60%);color:#eef3ff;min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 48px}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.langs{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:5px;border-radius:999px;backdrop-filter:blur(12px)}
+.langs button{border:0;border-radius:999px;padding:8px 16px;background:transparent;color:#cbd6ee;cursor:pointer;font-weight:700}
+.langs button.on{background:#b78bff;color:#08111f}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:26px 0 8px}h1 span{color:#b78bff}
+.sub{color:#aebbd6;font-size:19px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;margin-top:26px}
+.card{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:22px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero{min-height:300px} .big{font-size:64px;font-weight:900;color:#b78bff;line-height:1}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#b78bff;font-weight:700}
+.bar-row{display:grid;grid-template-columns:minmax(90px,140px) 1fr 52px;gap:10px;align-items:center;margin:14px 0}
+.track{height:22px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#b78bff,#ff8bd1)}
+.stack{display:grid;gap:12px}.stack .card{padding:16px 18px;border-radius:20px}
+label{display:block;margin:14px 0 6px;color:#cbd6ee;font-weight:650}
+textarea{width:100%;min-height:230px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.32);color:#eef3ff;padding:14px;font:14px ui-monospace,monospace}
+input[type=range]{width:100%;accent-color:#b78bff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button.act{border:0;border-radius:999px;padding:13px 22px;font-weight:850;cursor:pointer;background:#b78bff;color:#08111f}
+button.ghost{background:rgba(255,255,255,.1);color:#eef3ff}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.32);border-radius:18px;padding:16px;min-height:180px;overflow:auto}
+.note{color:#93a3c2;margin-top:22px;max-width:900px}
+@media(max-width:640px){.big{font-size:46px}.bar-row{grid-template-columns:82px 1fr 44px}}
+</style></head><body><main class="wrap">
+<div class="top"><span class="pill">ARA 1203 · 127.0.0.1:12030</span>
+<nav class="langs" aria-label="Language"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button></nav></div>
+<h1><span data-i="title"></span></h1><p class="sub" data-i="subtitle"></p>
+<section class="grid">
+<div class="card hero"><span class="pill" data-i="heroTag"></span><div class="big" style="margin:18px 0">13.5h</div><p data-i="heroText"></p><div class="stack"><div class="card"><b>Follow-up e-mails</b><div class="track" style="margin-top:8px"><div class="fill" style="width:90%"></div></div></div><div class="card"><b>Weekly reports</b><div class="track" style="margin-top:8px"><div class="fill" style="width:75%"></div></div></div><div class="card"><b>CRM data entry</b><div class="track" style="margin-top:8px"><div class="fill" style="width:60%"></div></div></div></div></div>
+<div class="card"><h2 data-i="inputTitle"></h2><label for="inp" data-i="inputLabel"></label>
+<textarea id="inp">{
+ "tasks": [
+  {
+   "name": "Follow-up e-mails",
+   "minutes": 8,
+   "perWeek": 40,
+   "automatablePct": 90
+  },
+  {
+   "name": "Weekly reports",
+   "minutes": 45,
+   "perWeek": 5,
+   "automatablePct": 75
+  },
+  {
+   "name": "CRM data entry",
+   "minutes": 6,
+   "perWeek": 60,
+   "automatablePct": 60
+  },
+  {
+   "name": "Quote assembly",
+   "minutes": 25,
+   "perWeek": 12,
+   "automatablePct": 45
+  }
+ ]
+}</textarea>
+<div class="btns"><button class="act" id="run" data-i="run"></button><button class="act ghost" id="demoBtn" data-i="demo"></button></div></div>
+<div class="card"><h2 data-i="resultTitle"></h2><pre id="out"></pre></div>
+</section><p class="note" data-i="note"></p></main>
+<script>
+const I18N = {"en": {"title": "Sales Assistant", "subtitle": "Automate repetitive sales tasks: prioritized queue and hours saved — locally.", "heroTag": "Robot task stack", "heroText": "Demo stack: follow-ups, reports and CRM entry hide 13.46 automatable hours every week.", "inputTitle": "Your tasks", "inputLabel": "Tasks JSON (name, minutes, perWeek, automatablePct)", "run": "Build plan", "demo": "Load demo", "resultTitle": "Automation plan", "ready": "Ready. Build a plan or load the demo.", "working": "Working…", "error": "Error:", "note": "Honest limits: this plans automation locally; it does not send e-mails, touch your CRM or replace professional advice. Estimates use your numbers."}, "pt": {"title": "Assistente de Vendas", "subtitle": "Automatize tarefas repetitivas de vendas: fila priorizada e horas economizadas — localmente.", "heroTag": "Pilha de tarefas do robô", "heroText": "Pilha demo: follow-ups, relatórios e entrada no CRM escondem 13,46 horas automatizáveis por semana.", "inputTitle": "Suas tarefas", "inputLabel": "JSON de tarefas (name, minutes, perWeek, automatablePct)", "run": "Montar plano", "demo": "Carregar demo", "resultTitle": "Plano de automação", "ready": "Pronto. Monte um plano ou carregue a demo.", "working": "Trabalhando…", "error": "Erro:", "note": "Limites honestos: isto planeja automação localmente; não envia e-mails, não toca seu CRM nem substitui aconselhamento profissional. Estimativas usam seus números."}, "es": {"title": "Asistente de Ventas", "subtitle": "Automatiza tareas repetitivas de ventas: cola priorizada y horas ahorradas — localmente.", "heroTag": "Pila de tareas del robot", "heroText": "Pila demo: seguimientos, informes y entrada en CRM esconden 13,46 horas automatizables por semana.", "inputTitle": "Tus tareas", "inputLabel": "JSON de tareas (name, minutes, perWeek, automatablePct)", "run": "Crear plan", "demo": "Cargar demo", "resultTitle": "Plan de automatización", "ready": "Listo. Crea un plan o carga la demo.", "working": "Trabajando…", "error": "Error:", "note": "Límites honestos: esto planifica automatización localmente; no envía correos, no toca tu CRM ni sustituye asesoramiento profesional. Las estimaciones usan tus números."}};
+let lang = localStorage.getItem("ara1203-lang") || "en";
+if (!I18N[lang]) lang = "en";
+function apply() {
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = I18N[lang][el.dataset.i] || "");
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  if (!document.getElementById("out").dataset.done) document.getElementById("out").textContent = I18N[lang].ready;
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("ara1203-lang", lang); apply(); });
+async function show(promise) {
+  const out = document.getElementById("out"); out.textContent = I18N[lang].working;
+  try { const r = await promise; const j = await r.json(); out.dataset.done = "1"; out.textContent = JSON.stringify(j, null, 2); }
+  catch (e) { out.textContent = I18N[lang].error + " " + e.message; }
+}
+document.getElementById("run").onclick = () => {
+  let body; try { body = JSON.parse(document.getElementById("inp").value); } catch(e) { document.getElementById("out").textContent = I18N[lang].error + " " + e.message; return; }
+  show(fetch("/api/plan", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}));
+};
+document.getElementById("demoBtn").onclick = () => show(fetch("/api/demo"));
+
+apply();
+</script></body></html>
